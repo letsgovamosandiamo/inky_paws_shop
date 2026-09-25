@@ -1,1 +1,13 @@
 .chrome-test-1280/
+
+# Local browser profiles and verification artifacts
+.chrome-test/
+.chrome-test-*/
+/screenshots/
+/test-artifacts/
+/test-results/
+/playwright-report/
+/.cache/
+.DS_Store
+__pycache__/
+*.pyc

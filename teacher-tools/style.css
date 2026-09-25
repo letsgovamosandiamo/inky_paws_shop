@@ -568,3 +568,222 @@ h1 { margin: 0; color: var(--cream); font-size: clamp(1.45rem, 2.7vw, 2.45rem); 
   * { scroll-behavior: auto !important; transition: none !important; }
   .lesson-reward.celebrate, .celebration-stars, .active-screen .lesson-reward.celebrate, .active-screen .celebration-stars { animation: none; }
 }
+
+/* Classroom Toolkit autumn palette: colour-only overrides. */
+:root {
+  --autumn-midnight: #18243A;
+  --autumn-brown: #3B2924;
+  --autumn-copper: #B65A2A;
+  --autumn-orange: #C76B32;
+  --autumn-burgundy: #743A45;
+  --autumn-cream: #F3EBDD;
+  --autumn-beige: #DED0BA;
+  --autumn-sage: #8C9275;
+  --autumn-copper-tint: color-mix(in srgb, var(--autumn-cream) 94%, var(--autumn-copper));
+  --autumn-sage-tint: color-mix(in srgb, var(--autumn-cream) 94%, var(--autumn-sage));
+  --autumn-burgundy-tint: color-mix(in srgb, var(--autumn-cream) 96%, var(--autumn-burgundy));
+  --autumn-edge: color-mix(in srgb, var(--autumn-copper) 55%, var(--autumn-beige));
+  --forest-950: var(--autumn-midnight);
+  --forest-900: var(--autumn-brown);
+  --forest-800: var(--autumn-midnight);
+  --forest-700: var(--autumn-brown);
+  --moss: var(--autumn-copper);
+  --sage: var(--autumn-beige);
+  --pale-sage: var(--autumn-beige);
+  --cream: var(--autumn-cream);
+  --cream-deep: var(--autumn-beige);
+  --amber: var(--autumn-copper);
+  --amber-light: var(--autumn-orange);
+  --ink: var(--autumn-midnight);
+  --muted: var(--autumn-brown);
+  --danger: var(--autumn-burgundy);
+  --border: var(--autumn-edge);
+  --shadow: 0 7px 0 rgb(24 36 58 / .14), 0 13px 25px rgb(59 41 36 / .14);
+  --soft-shadow: 0 4px 0 rgb(24 36 58 / .12), 0 8px 18px rgb(59 41 36 / .1);
+}
+body {
+  background:
+    radial-gradient(ellipse at 4% 103%, color-mix(in srgb, var(--autumn-copper) 16%, transparent) 0 12%, transparent 12.5%),
+    radial-gradient(ellipse at 94% 108%, color-mix(in srgb, var(--autumn-sage) 12%, transparent) 0 15%, transparent 15.5%),
+    radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--autumn-burgundy) 14%, transparent), transparent 35%),
+    linear-gradient(145deg, var(--autumn-midnight) 0%, var(--autumn-midnight) 50%, var(--autumn-brown) 100%);
+}
+body::before, body::after {
+  background:
+    radial-gradient(ellipse at 25% 20%, var(--autumn-copper) 0 8%, transparent 9%),
+    radial-gradient(ellipse at 54% 34%, var(--autumn-sage) 0 10%, transparent 11%),
+    radial-gradient(ellipse at 27% 53%, var(--autumn-burgundy) 0 9%, transparent 10%),
+    radial-gradient(ellipse at 63% 67%, var(--autumn-sage) 0 11%, transparent 12%),
+    linear-gradient(72deg, transparent 48%, var(--autumn-copper) 49% 51%, transparent 52%);
+}
+.topbar { background: var(--autumn-midnight); border-bottom-color: var(--autumn-edge); box-shadow: 0 8px 25px rgb(24 36 58 / .18); }
+.brand-badge { border-color: var(--autumn-beige); box-shadow: 0 4px 0 var(--autumn-brown), 0 8px 16px rgb(24 36 58 / .24); }
+.home-link { color: var(--autumn-cream); background: var(--autumn-brown); border-color: var(--autumn-edge); box-shadow: 0 4px 0 var(--autumn-midnight), 0 8px 16px rgb(24 36 58 / .2); }
+.header-control { background: var(--autumn-burgundy); border-color: var(--autumn-edge); }
+.header-control[aria-pressed="false"] { color: var(--autumn-cream); border-color: var(--autumn-orange); }
+.info-item, .info-item:nth-child(n) { background: linear-gradient(180deg, var(--autumn-cream), var(--autumn-beige)); border-color: var(--autumn-edge); }
+.tool-tile { --tile-top: var(--autumn-cream); --tile-bottom: var(--autumn-beige); border-color: var(--autumn-edge); }
+.tile-feelings, .tile-poll, .tile-wheel { --tile-bottom: var(--autumn-copper-tint); }
+.tile-timer, .tile-buzzer, .tile-dice { --tile-bottom: var(--autumn-burgundy-tint); }
+.tile-warmup, .tile-picture { --tile-bottom: var(--autumn-sage-tint); }
+.tool-tile::after { border-color: color-mix(in srgb, var(--autumn-copper) 9%, transparent); }
+.tool-tile:nth-child(3n)::after { border-color: color-mix(in srgb, var(--autumn-burgundy) 8%, transparent); }
+.tool-tile:nth-child(4n)::after { border-color: color-mix(in srgb, var(--autumn-sage) 10%, transparent); }
+.tile-progress-track { background: var(--autumn-beige); }
+.tile-lesson-preview { background: var(--autumn-cream); border-color: var(--autumn-edge); }
+.tool-overlay { background: radial-gradient(circle at 5% 8%, color-mix(in srgb, var(--autumn-copper) 18%, transparent), transparent 19%), radial-gradient(circle at 96% 92%, color-mix(in srgb, var(--autumn-burgundy) 15%, transparent), transparent 22%), rgb(24 36 58 / .82); }
+.overlay-panel { background: linear-gradient(155deg, var(--autumn-cream), var(--autumn-beige)); border-color: var(--autumn-edge); }
+.overlay-content { background: var(--autumn-cream); }
+.close-button, .game-tool button, .content-tool button, .content-editor button,
+.lesson-primary, .lesson-secondary, .reset-confirm button, .order-controls button {
+  color: var(--autumn-cream); background: var(--autumn-brown); border-color: var(--autumn-edge);
+}
+.game-tool .action-primary, .content-tool .action-primary, .content-editor .action-primary,
+.lesson-primary { color: var(--autumn-cream); background: var(--autumn-burgundy); }
+.choice-grid button, .poll-options button { color: var(--autumn-midnight); background: linear-gradient(150deg, var(--autumn-cream), var(--autumn-beige)); }
+.feeling-grid button:nth-child(n), .routine-grid button:nth-child(n),
+.month-grid button:nth-child(n), .number-grid button:nth-child(n), .weather-choices button:nth-child(n) {
+  color: var(--autumn-cream); background: linear-gradient(155deg, var(--autumn-burgundy), var(--autumn-brown)); border-color: var(--autumn-edge);
+  --feeling-edge: var(--autumn-brown); --feeling-glow: rgb(182 90 42 / .2);
+  --routine-edge: var(--autumn-brown); --routine-glow: rgb(182 90 42 / .2);
+}
+.weather-choices button strong { color: var(--autumn-cream); }
+.timer-alert { color: var(--autumn-cream); border-color: var(--autumn-orange); }
+.big-buzzer { background: radial-gradient(circle at 42% 32%, var(--autumn-burgundy), var(--autumn-brown) 64%, var(--autumn-midnight)) !important; }
+.order-controls .remove-task { color: var(--autumn-cream); background: var(--autumn-burgundy); }
+button[aria-pressed="true"], .task-option.selected { border-color: var(--autumn-orange); }
+.tool-tile:active, .info-item:active { border-color: var(--autumn-orange); }
+@media (hover: hover) {
+  .tool-tile:hover, .info-item:hover { border-color: var(--autumn-copper); }
+  .home-link:hover, .header-control:hover, .close-button:hover,
+  .game-tool button:hover, .content-tool button:hover, .content-editor button:hover,
+  .lesson-primary:hover, .lesson-secondary:hover, .reset-confirm button:hover, .order-controls button:hover {
+    color: var(--autumn-midnight); background: var(--autumn-orange); border-color: var(--autumn-copper);
+  }
+}
+
+/* Bright autumn: dashboard and the complete classroom calendar system. */
+:root {
+  --leaf-pumpkin: #F26A21;
+  --leaf-tangerine: #ED7D31;
+  --leaf-coral: #E95038;
+  --leaf-maple: #C93F32;
+  --leaf-scarlet: #D94A2D;
+  --leaf-copper: #C86B36;
+  --leaf-golden: #E99A2E;
+  --leaf-cranberry: #A83D4B;
+  --leaf-apple: #78A83B;
+  --leaf-moss: #718A3F;
+  --leaf-teal: #2F8580;
+  --leaf-blue: #3F78A8;
+  --leaf-cream: #FFF5E8;
+  --leaf-peach: #FCE2CC;
+  --leaf-navy: #20344D;
+  --leaf-soft-blue: color-mix(in srgb, var(--leaf-blue) 35%, var(--leaf-cream));
+}
+body {
+  color: var(--leaf-navy);
+  background:
+    radial-gradient(ellipse at 4% 103%, color-mix(in srgb, var(--leaf-pumpkin) 16%, transparent) 0 12%, transparent 12.5%),
+    radial-gradient(ellipse at 94% 108%, color-mix(in srgb, var(--leaf-coral) 12%, transparent) 0 15%, transparent 15.5%),
+    radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--leaf-golden) 10%, transparent), transparent 35%),
+    linear-gradient(145deg, var(--leaf-cream), var(--leaf-peach));
+}
+.topbar { background: var(--leaf-navy); color: var(--leaf-cream); border-bottom-color: var(--leaf-pumpkin); }
+h1 { color: var(--leaf-cream); }
+.home-link, .header-control { color: var(--leaf-navy); background: var(--leaf-tangerine); border-color: var(--leaf-golden); }
+.header-control[aria-pressed="false"] { color: var(--leaf-navy); background: var(--leaf-peach); }
+.tool-tile, .info-item { --calendar-colour: var(--leaf-pumpkin); }
+.tool-tile:nth-child(7n + 2), .info-item:nth-child(2) { --calendar-colour: var(--leaf-coral); }
+.tool-tile:nth-child(7n + 3), .info-item:nth-child(3) { --calendar-colour: var(--leaf-copper); }
+.tool-tile:nth-child(7n + 4), .info-item:nth-child(4) { --calendar-colour: var(--leaf-teal); }
+.tool-tile:nth-child(7n + 5) { --calendar-colour: var(--leaf-apple); }
+.tool-tile:nth-child(7n + 6) { --calendar-colour: var(--leaf-maple); }
+.tool-tile:nth-child(7n) { --calendar-colour: var(--leaf-blue); }
+.tool-tile:nth-child(n), .info-item:nth-child(n) {
+  color: var(--leaf-navy);
+  border-color: var(--calendar-colour);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--calendar-colour) 12%, var(--leaf-cream)), color-mix(in srgb, var(--calendar-colour) 25%, var(--leaf-cream)));
+  box-shadow: 0 7px 0 var(--calendar-colour), 0 13px 25px rgb(32 52 77 / .14);
+}
+.info-item span, .info-item strong, .tool-status, .tile-progress { color: var(--leaf-navy); }
+.tool-tile:nth-child(n)::after { border-color: color-mix(in srgb, var(--calendar-colour) 20%, transparent); }
+.tool-overlay { background: color-mix(in srgb, var(--leaf-peach) 78%, transparent); }
+.overlay-panel:has(:is(.routine-grid,.month-grid,.number-grid,.weather-choices)) {
+  background: var(--leaf-cream); border-color: var(--leaf-pumpkin);
+}
+.overlay-content:has(:is(.routine-grid,.month-grid,.number-grid,.weather-choices)) { background: var(--leaf-cream); border-color: var(--leaf-copper); }
+.overlay-panel:has(:is(.routine-grid,.month-grid,.number-grid,.weather-choices)) :is(h2,h3) { color: var(--leaf-navy); }
+.overlay-panel:has(:is(.routine-grid,.month-grid,.number-grid,.weather-choices)) .close-button {
+  color: var(--leaf-navy); background: var(--leaf-tangerine); border-color: var(--leaf-copper);
+  box-shadow: 0 5px 0 var(--leaf-copper), 0 9px 18px rgb(32 52 77 / .2);
+}
+[data-routine-choice="Sunday"], .info-item[data-calendar-accent="sunday"] { --calendar-colour: var(--leaf-pumpkin); --calendar-label: var(--leaf-navy); }
+[data-routine-choice="Monday"], .info-item[data-calendar-accent="monday"] { --calendar-colour: var(--leaf-coral); --calendar-label: var(--leaf-navy); }
+[data-routine-choice="Tuesday"], .info-item[data-calendar-accent="tuesday"] { --calendar-colour: var(--leaf-copper); --calendar-label: var(--leaf-navy); }
+[data-routine-choice="Wednesday"], .info-item[data-calendar-accent="wednesday"] { --calendar-colour: var(--leaf-apple); --calendar-label: var(--leaf-navy); }
+[data-routine-choice="Thursday"], .info-item[data-calendar-accent="thursday"] { --calendar-colour: var(--leaf-teal); --calendar-label: var(--leaf-cream); }
+[data-routine-choice="Friday"], .info-item[data-calendar-accent="friday"] { --calendar-colour: var(--leaf-blue); --calendar-label: var(--leaf-cream); }
+[data-routine-choice="Saturday"], .info-item[data-calendar-accent="saturday"] { --calendar-colour: var(--leaf-maple); --calendar-label: var(--leaf-cream); }
+[data-month="January"], .info-item[data-calendar-accent="january"] { --calendar-colour: var(--leaf-blue); --calendar-label: var(--leaf-cream); }
+[data-month="February"], .info-item[data-calendar-accent="february"] { --calendar-colour: var(--leaf-coral); --calendar-label: var(--leaf-navy); }
+[data-month="March"], .info-item[data-calendar-accent="march"] { --calendar-colour: var(--leaf-apple); --calendar-label: var(--leaf-navy); }
+[data-month="April"], .info-item[data-calendar-accent="april"] { --calendar-colour: var(--leaf-tangerine); --calendar-label: var(--leaf-navy); }
+[data-month="May"], .info-item[data-calendar-accent="may"] { --calendar-colour: var(--leaf-teal); --calendar-label: var(--leaf-cream); }
+[data-month="June"], .info-item[data-calendar-accent="june"] { --calendar-colour: var(--leaf-golden); --calendar-label: var(--leaf-navy); }
+[data-month="July"], .info-item[data-calendar-accent="july"] { --calendar-colour: var(--leaf-scarlet); --calendar-label: var(--leaf-cream); }
+[data-month="August"], .info-item[data-calendar-accent="august"] { --calendar-colour: var(--leaf-copper); --calendar-label: var(--leaf-navy); }
+[data-month="September"], .info-item[data-calendar-accent="september"] { --calendar-colour: var(--leaf-moss); --calendar-label: var(--leaf-cream); }
+[data-month="October"], .info-item[data-calendar-accent="october"] { --calendar-colour: var(--leaf-pumpkin); --calendar-label: var(--leaf-navy); }
+[data-month="November"], .info-item[data-calendar-accent="november"] { --calendar-colour: var(--leaf-maple); --calendar-label: var(--leaf-cream); }
+[data-month="December"], .info-item[data-calendar-accent="december"] { --calendar-colour: var(--leaf-blue); --calendar-label: var(--leaf-cream); }
+.number-grid button:nth-child(12n + 1) { --calendar-colour: var(--leaf-pumpkin); --calendar-label: var(--leaf-navy); }
+.number-grid button:nth-child(12n + 2) { --calendar-colour: var(--leaf-coral); --calendar-label: var(--leaf-navy); }
+.number-grid button:nth-child(12n + 3) { --calendar-colour: var(--leaf-copper); --calendar-label: var(--leaf-navy); }
+.number-grid button:nth-child(12n + 4) { --calendar-colour: var(--leaf-apple); --calendar-label: var(--leaf-navy); }
+.number-grid button:nth-child(12n + 5) { --calendar-colour: var(--leaf-teal); --calendar-label: var(--leaf-cream); }
+.number-grid button:nth-child(12n + 6) { --calendar-colour: var(--leaf-blue); --calendar-label: var(--leaf-cream); }
+.number-grid button:nth-child(12n + 7) { --calendar-colour: var(--leaf-maple); --calendar-label: var(--leaf-cream); }
+.number-grid button:nth-child(12n + 8) { --calendar-colour: var(--leaf-golden); --calendar-label: var(--leaf-navy); }
+.number-grid button:nth-child(12n + 9) { --calendar-colour: var(--leaf-tangerine); --calendar-label: var(--leaf-navy); }
+.number-grid button:nth-child(12n + 10) { --calendar-colour: var(--leaf-scarlet); --calendar-label: var(--leaf-cream); }
+.number-grid button:nth-child(12n + 11) { --calendar-colour: var(--leaf-moss); --calendar-label: var(--leaf-cream); }
+.number-grid button:nth-child(12n + 12) { --calendar-colour: var(--leaf-cranberry); --calendar-label: var(--leaf-cream); }
+[data-routine-choice="Spring"], .info-item[data-calendar-accent="spring"] { --calendar-colour: var(--leaf-apple); --calendar-label: var(--leaf-navy); --calendar-detail: var(--leaf-coral); }
+[data-routine-choice="Summer"], .info-item[data-calendar-accent="summer"] { --calendar-colour: var(--leaf-golden); --calendar-label: var(--leaf-navy); --calendar-detail: var(--leaf-tangerine); }
+[data-routine-choice="Fall"], .info-item[data-calendar-accent="fall"] { --calendar-colour: var(--leaf-pumpkin); --calendar-label: var(--leaf-navy); --calendar-detail: var(--leaf-maple); }
+[data-routine-choice="Winter"], .info-item[data-calendar-accent="winter"] { --calendar-colour: var(--leaf-blue); --calendar-label: var(--leaf-cream); --calendar-detail: var(--leaf-teal); }
+[data-choice="SUNNY"], .info-item[data-calendar-accent="sunny"] { --calendar-colour: var(--leaf-golden); --calendar-label: var(--leaf-navy); }
+[data-choice="CLOUDY"], .info-item[data-calendar-accent="cloudy"] { --calendar-colour: var(--leaf-soft-blue); --calendar-label: var(--leaf-navy); }
+[data-choice="RAINY"], .info-item[data-calendar-accent="rainy"] { --calendar-colour: var(--leaf-teal); --calendar-label: var(--leaf-cream); }
+[data-choice="SNOWY"], .info-item[data-calendar-accent="snowy"] { --calendar-colour: var(--leaf-blue); --calendar-label: var(--leaf-cream); }
+[data-choice="WINDY"], .info-item[data-calendar-accent="windy"] { --calendar-colour: var(--leaf-copper); --calendar-label: var(--leaf-navy); }
+[data-choice="STORMY"], .info-item[data-calendar-accent="stormy"] { --calendar-colour: var(--leaf-cranberry); --calendar-label: var(--leaf-cream); }
+[data-choice="FOGGY"], .info-item[data-calendar-accent="foggy"] { --calendar-colour: var(--leaf-soft-blue); --calendar-label: var(--leaf-navy); }
+/* Attribute specificity keeps the bright treatment above legacy game themes. */
+:is(.routine-grid,.month-grid,.number-grid,.weather-choices) button:nth-child(n) {
+  --calendar-inner: inset 0 2px 0 rgb(255 245 232 / .45);
+  --calendar-glow: 0 0 0 0 transparent;
+  color: var(--calendar-label);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--calendar-colour) 94%, var(--leaf-cream)), var(--calendar-colour));
+  border-color: var(--calendar-detail, var(--calendar-colour));
+  text-shadow: none;
+  box-shadow: var(--calendar-inner), 0 7px 0 color-mix(in srgb, var(--calendar-detail, var(--calendar-colour)) 78%, var(--leaf-navy)), var(--calendar-glow), 0 11px 24px rgb(32 52 77 / .18);
+}
+.weather-choices button:nth-child(n) strong { color: var(--calendar-label); text-shadow: none; }
+:is(.routine-grid,.month-grid,.number-grid,.weather-choices) button[aria-pressed="true"] {
+  --calendar-inner: inset 0 0 0 3px var(--leaf-cream);
+  --calendar-glow: 0 0 0 5px color-mix(in srgb, var(--calendar-colour) 45%, transparent);
+}
+:is(.routine-grid,.month-grid,.number-grid,.weather-choices) button:focus-visible { outline-color: var(--leaf-navy); }
+@media (hover: hover) {
+  :is(.routine-grid,.month-grid,.number-grid,.weather-choices) button:nth-child(n):hover {
+    transform: translateY(-3px); filter: brightness(1.03);
+    box-shadow: var(--calendar-inner), 0 10px 0 color-mix(in srgb, var(--calendar-detail, var(--calendar-colour)) 78%, var(--leaf-navy)), var(--calendar-glow), 0 15px 30px rgb(32 52 77 / .22);
+  }
+  .tool-tile:nth-child(n):hover, .info-item:nth-child(n):hover { border-color: var(--calendar-colour); filter: brightness(1.03); transform: translateY(-3px); }
+}
+:is(.routine-grid,.month-grid,.number-grid,.weather-choices) button:nth-child(n):active {
+  transform: translateY(3px); filter: brightness(.98);
+  box-shadow: var(--calendar-inner), 0 2px 0 color-mix(in srgb, var(--calendar-detail, var(--calendar-colour)) 78%, var(--leaf-navy)), var(--calendar-glow), 0 6px 16px rgb(32 52 77 / .18);
+}

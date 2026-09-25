@@ -399,7 +399,7 @@ const feelingOptions = ["ANGRY", "EMBARRASSED", "EXCITED", "FRUSTRATED", "HAPPY"
   .map((name) => ({ name, src: `feelings/images/${name.toLowerCase()}.jpg` }));
 
 function renderChoiceGrid(options, type) {
-  overlayContent.innerHTML = `<div class="choice-grid ${type}-choices">${options.map(([name, icon]) => `<button type="button" data-choice="${name}"><span aria-hidden="true">${icon}</span><strong>${name}</strong></button>`).join("")}</div>`;
+  overlayContent.innerHTML = `<div class="choice-grid ${type}-choices">${options.map(([name, icon]) => `<button type="button" data-choice="${name}" aria-pressed="${type === "weather" && routine.weather.toUpperCase() === name}"><span aria-hidden="true">${icon}</span><strong>${name}</strong></button>`).join("")}</div>`;
   overlayContent.querySelectorAll("[data-choice]").forEach((button) => button.addEventListener("click", () => {
     if (type === "weather") {
       routine.weather = button.dataset.choice[0] + button.dataset.choice.slice(1).toLowerCase();
@@ -439,6 +439,11 @@ function restoreDashboardChoices() {
   dateValue.textContent = routine.date;
   seasonValue.textContent = routine.season;
   weatherValue.textContent = routine.weather;
+  // Mirror the saved calendar choices as colour hooks without changing their text.
+  dayValue.closest(".info-item").dataset.calendarAccent = routine.day.toLowerCase();
+  dateValue.closest(".info-item").dataset.calendarAccent = routine.date.split(" ")[0].toLowerCase();
+  seasonValue.closest(".info-item").dataset.calendarAccent = routine.season.toLowerCase();
+  weatherValue.closest(".info-item").dataset.calendarAccent = routine.weather.toLowerCase();
   const selectedFeeling = feelingOptions.find((feeling) => feeling.name === routine.feeling.toUpperCase());
   feelingValue.textContent = selectedFeeling?.name || "";
   feelingValue.hidden = !selectedFeeling;
@@ -455,7 +460,7 @@ function restoreDashboardChoices() {
 }
 
 function renderRoutineChoice(field, options) {
-  overlayContent.innerHTML = `<div class="routine-grid">${options.map((option) => `<button type="button" data-routine-choice="${option}">${option.toUpperCase()}</button>`).join("")}</div>`;
+  overlayContent.innerHTML = `<div class="routine-grid">${options.map((option) => `<button type="button" data-routine-choice="${option}" aria-pressed="${routine[field] === option}">${option.toUpperCase()}</button>`).join("")}</div>`;
   overlayContent.querySelectorAll("[data-routine-choice]").forEach((button) => button.addEventListener("click", () => {
     routine[field] = button.dataset.routineChoice;
     saveRoutine();
@@ -466,12 +471,12 @@ function renderRoutineChoice(field, options) {
 const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 function renderMonthChoice() {
-  overlayContent.innerHTML = `<div class="selection-page"><h3>SELECT A MONTH</h3><div class="month-grid">${months.map((month) => `<button type="button" data-month="${month}">${month.toUpperCase()}</button>`).join("")}</div></div>`;
+  overlayContent.innerHTML = `<div class="selection-page"><h3>SELECT A MONTH</h3><div class="month-grid">${months.map((month) => `<button type="button" data-month="${month}" aria-pressed="${routine.date.startsWith(month.toUpperCase() + " ")}">${month.toUpperCase()}</button>`).join("")}</div></div>`;
   overlayContent.querySelectorAll("[data-month]").forEach((button) => button.addEventListener("click", () => renderDateNumber(button.dataset.month)));
 }
 
 function renderDateNumber(month) {
-  overlayContent.innerHTML = `<div class="selection-page"><h3>${month.toUpperCase()}</h3><div class="number-grid">${Array.from({ length: 31 }, (_, index) => `<button type="button" data-date-number="${index + 1}">${index + 1}</button>`).join("")}</div></div>`;
+  overlayContent.innerHTML = `<div class="selection-page"><h3>${month.toUpperCase()}</h3><div class="number-grid">${Array.from({ length: 31 }, (_, index) => `<button type="button" data-date-number="${index + 1}" aria-pressed="${routine.date === month.toUpperCase() + " " + (index + 1)}">${index + 1}</button>`).join("")}</div></div>`;
   overlayContent.querySelectorAll("[data-date-number]").forEach((button) => button.addEventListener("click", () => {
     routine.date = `${month.toUpperCase()} ${button.dataset.dateNumber}`;
     saveRoutine();
