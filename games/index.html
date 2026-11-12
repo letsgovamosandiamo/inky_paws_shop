@@ -515,6 +515,13 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="access.css" />
+  <link rel="stylesheet" href="genially.css" />
+  <script src="access-config.js" defer></script>
+  <script src="access-service.js" defer></script>
+  <script src="access-ui.js" defer></script>
+  <script src="genially-games.js" defer></script>
+  <script src="genially-player.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -529,10 +536,27 @@
 
   <main>
     <div class="container">
+      <section id="game-pass-screen" class="access-panel" aria-labelledby="access-heading">
+        <h1 id="access-heading">Welcome to Inky Paws Games!</h1>
+        <p id="access-description">Enter your Game Pass to unlock the games.</p>
+        <form id="game-pass-form">
+          <label for="game-pass">Game Pass</label>
+          <div class="access-input-row">
+            <input id="game-pass" name="game-pass" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="access-description access-error" required />
+            <button id="toggle-password" type="button" aria-controls="game-pass" aria-pressed="false">Show Password</button>
+          </div>
+          <p id="access-error" role="alert" hidden>Oops! Incorrect Game Pass. Try again!</p>
+          <button class="play-button" type="submit">Unlock Games</button>
+        </form>
+        <noscript><p>Please enable JavaScript to use your Game Pass.</p></noscript>
+      </section>
+      <p id="access-storage-note" role="status" hidden>Access cannot be saved in this browser. You may need to enter your Game Pass again next time.</p>
+      <div id="games-library" hidden>
+      <div class="access-toolbar"><button id="lock-games" type="button">Lock Games</button></div>
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
           <span class="hero-kicker">✨ Play, think, create</span>
-          <h1 id="page-title">INKY PAWS<br />CASE ARCHIVE</h1>
+          <h1 id="page-title" tabindex="-1">INKY PAWS<br />CASE ARCHIVE</h1>
           <p>A hand-picked collection of playful challenges designed to spark curiosity, creative thinking, and a little everyday magic.</p>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -543,6 +567,16 @@
             <span class="orbit-dot three">◆</span>
           </div>
         </div>
+      </section>
+
+      <section id="genially-player" class="games-section genially-player" aria-labelledby="genially-title" hidden>
+        <h2 id="genially-title" class="section-heading" tabindex="-1"></h2>
+        <div class="genially-toolbar">
+          <button id="genially-close" type="button">← Back to games</button>
+          <button id="genially-fullscreen" type="button" hidden>Fullscreen</button>
+        </div>
+        <div id="genially-frame" class="genially-frame"></div>
+        <p id="genially-notice" role="status"></p>
       </section>
 
       <section class="games-section" aria-labelledby="games-heading">
@@ -601,6 +635,7 @@
           </article>
         </div>
       </section>
+      </div>
     </div>
   </main>
 </body>
