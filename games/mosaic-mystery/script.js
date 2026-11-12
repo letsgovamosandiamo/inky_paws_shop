@@ -4,7 +4,7 @@
  * All level-specific content lives here. To add another mystery, copy the
  * object below and replace its text, scene image, hotspots, and answer data.
  */
-const levels = [
+const vintageLevels = [
   {
     title: "The Café Visitor",
     sceneDescription: "A cozy detective café in the evening",
@@ -70,6 +70,30 @@ const levels = [
   }
 ];
 
+// Original Vintage Detective objects above remain unchanged.
+const collections = [...seasonalCollections, { id: "vintage", title: "Vintage Detective", prefix: "", levels: vintageLevels }];
+let currentCollection = collections[2];
+let levels = currentCollection.levels;
+
+function showThemes() {
+  selectedPiece = null;
+  draggedPiece = null;
+  showScreen("themes");
+  document.getElementById("themeTitle").focus();
+}
+
+function selectCollection(id) {
+  const collection = collections.find(item => item.id === id);
+  if (!collection) return;
+  currentCollection = collection;
+  levels = collection.levels;
+  startLevel(0);
+}
+
+function caseNumber(index) {
+  return currentCollection.prefix ? `${currentCollection.prefix}${index + 1}` : `Level ${index + 1}`;
+}
+
 const soundManager = new SoundManager({
   basePath: "assets/sounds/",
   sounds: {
@@ -85,6 +109,7 @@ const soundManager = new SoundManager({
 
 const screens = {
   start: document.getElementById("startScreen"),
+  themes: document.getElementById("themeScreen"),
   game: document.getElementById("gameScreen"),
   finish: document.getElementById("finishScreen")
 };
@@ -149,9 +174,15 @@ function showPanel(name) {
 }
 
 function startLevel(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= levels.length) return;
   currentLevelIndex = index;
   const level = levels[index];
-  levelLabel.textContent = `Level ${index + 1}`;
+  levelLabel.textContent = caseNumber(index);
+  document.getElementById("caseIntro").hidden = !level.story;
+  document.getElementById("caseTitle").textContent = level.title;
+  document.getElementById("caseStory").textContent = level.story || "";
+  clueScene.classList.toggle("seasonal-scene", !!currentCollection.prefix);
+  clueScene.setAttribute("aria-label", level.sceneDescription);
   sceneUrl = level.sceneImage;
   puzzleBoard.style.aspectRatio = level.sceneAspectRatio;
   clueScene.style.aspectRatio = level.sceneAspectRatio;
@@ -326,7 +357,7 @@ function checkAnswer(event) {
 function finishLevel() {
   const hasNextLevel = currentLevelIndex < levels.length - 1;
   nextLevelButton.hidden = !hasNextLevel;
-  document.getElementById("solvedMessage").textContent = `You solved Level ${currentLevelIndex + 1}: ${levels[currentLevelIndex].title}.`;
+  document.getElementById("solvedMessage").textContent = `You solved ${caseNumber(currentLevelIndex)}: ${levels[currentLevelIndex].title}.`;
   showScreen("finish");
   soundManager.play("victory");
 }
@@ -345,7 +376,12 @@ function closeHowModal() {
   document.getElementById("howButton").focus();
 }
 
-document.getElementById("startButton").addEventListener("click", () => startLevel(0));
+document.getElementById("startButton").addEventListener("click", showThemes);
+document.querySelectorAll("[data-collection]").forEach(button => {
+  button.addEventListener("click", () => selectCollection(button.dataset.collection));
+});
+document.querySelectorAll("[data-return-themes]").forEach(button => button.addEventListener("click", showThemes));
+document.getElementById("themeBackButton").addEventListener("click", () => showScreen("start"));
 document.getElementById("howButton").addEventListener("click", openHowModal);
 document.getElementById("closeHowButton").addEventListener("click", closeHowModal);
 document.getElementById("understoodButton").addEventListener("click", closeHowModal);

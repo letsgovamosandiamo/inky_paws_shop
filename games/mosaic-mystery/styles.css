@@ -532,3 +532,19 @@ body {
 .answer-option:has(input:checked) { background: #eadcc4; }
 .explanation-icon, .solved-badge { border-radius: 6px; }
 .modal { background: rgba(61,43,32,.48); }
+
+/* Collection navigation follows the existing case-file design. */
+.theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 30px 0; }
+.theme-card { min-height: 150px; flex-direction: column; gap: 16px; text-align: center; }
+.theme-card strong { font-size: 1.3rem; }
+.theme-card span { font-family: "Trebuchet MS", Arial, sans-serif; font-size: .9rem; font-weight: 400; }
+.collection-nav { margin-bottom: 18px; }
+.case-intro { max-width: 640px; margin: 0 auto 22px; text-align: center; }
+.case-intro h3 { margin: 0 0 8px; font-family: "Special Elite", cursive; }
+.case-intro p { margin: 0; color: var(--muted); line-height: 1.6; }
+/* Keep seasonal image content at its native aspect ratio inside the 8px border.
+   This avoids cover-cropping and keeps percentage hotspots tied to image pixels. */
+.clue-scene.seasonal-scene { box-sizing: content-box; width: min(calc(100% - 16px), 744px); }
+@media (max-width: 800px) { .theme-grid { grid-template-columns: 1fr; } .theme-card { min-height: 100px; } }
+
+#nextLevelButton[hidden], #levelLabel[hidden], #caseIntro[hidden] { display: none; }
