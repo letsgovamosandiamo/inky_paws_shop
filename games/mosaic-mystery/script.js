@@ -163,7 +163,7 @@ function showPanel(name) {
     clue: ["Look closely", "Find the key clue", "Study the completed scene and click the detail that matters most."],
     question: ["Connect the evidence", "What does the clue mean?", "Choose an answer, then check your reasoning."]
   };
-  const heading = document.querySelector(".stage-heading");
+  const heading = screens.game.querySelector(".stage-heading");
   heading.hidden = name === "explanation";
   if (headings[name]) {
     document.getElementById("stageKicker").textContent = headings[name][0];
