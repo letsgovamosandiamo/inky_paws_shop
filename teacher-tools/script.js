@@ -43,6 +43,8 @@ let warmupHistory = [];
 let warmupIndex = -1;
 let pictureHistory = [];
 let pictureIndex = -1;
+let pictureCollection = "default";
+let christmasCardIndex = 0;
 
 function loadRoutine() {
   try {
@@ -702,7 +704,12 @@ function renderPicturePrompt() {
     pictureHistory = [library[0]];
     pictureIndex = 0;
   }
-  const picture = currentPicture();
+  const christmasCards = globalThis.INKY_PAWS_CHRISTMAS_CARDS || [];
+  const isChristmas = pictureCollection === "christmas";
+  const picture = isChristmas
+    ? { src: christmasCards[christmasCardIndex] }
+    : currentPicture();
+  const cardPosition = `Card ${christmasCardIndex + 1} of ${christmasCards.length}`;
   const questions = [
     "What can you see?",
     "What is happening?",
@@ -710,7 +717,28 @@ function renderPicturePrompt() {
     "What do you think will happen next?",
     ...(picture?.feelingsQuestion ? ["How do you think they feel? Why?"] : [])
   ];
-  overlayContent.innerHTML = `<div class="content-tool picture-tool"><div class="picture-stage">${picture ? `<img src="${escapeHTML(picture.src)}" alt="Picture prompt" id="prompt-image" />` : `<div class="picture-empty">PICTURE PROMPTS COMING SOON</div>`}</div><div class="picture-questions" aria-label="Discussion questions">${questions.map((question) => `<p>${escapeHTML(question)}</p>`).join("")}</div><div class="classroom-controls picture-controls"><button type="button" class="action-primary" id="random-picture" ${library.length ? "" : "disabled"}>RANDOM PICTURE</button><button type="button" id="previous-picture" ${pictureIndex <= 0 ? "disabled" : ""}>PREVIOUS</button><button type="button" id="next-picture" ${library.length ? "" : "disabled"}>NEXT</button><button type="button" id="back-picture">BACK</button></div><div class="management-controls"><button type="button" id="add-picture">ADD PICTURE</button><button type="button" id="delete-picture" ${picture?.custom ? "" : "disabled"}>REMOVE PICTURE</button></div></div>`;
+  overlayContent.innerHTML = `
+    <div class="content-tool picture-tool">
+      <div class="picture-collection">
+        <label for="picture-collection">Collection</label>
+        <select id="picture-collection">
+          <option value="default">Picture Prompts</option>
+          <option value="christmas" ${isChristmas ? "selected" : ""} ${christmasCards.length ? "" : "disabled"}>Christmas Speaking Cards</option>
+        </select>
+        ${isChristmas ? `<span role="status">${cardPosition}</span>` : ""}
+      </div>
+      <div class="picture-stage">
+        ${picture ? `<img src="${escapeHTML(picture.src)}" alt="${isChristmas ? `Christmas speaking card ${christmasCardIndex + 1}` : "Picture prompt"}" id="prompt-image" />` : `<div class="picture-empty">PICTURE PROMPTS COMING SOON</div>`}
+      </div>
+      ${isChristmas ? "" : `<div class="picture-questions" aria-label="Discussion questions">${questions.map((question) => `<p>${escapeHTML(question)}</p>`).join("")}</div>`}
+      <div class="classroom-controls picture-controls">
+        <button type="button" class="action-primary" id="random-picture" ${isChristmas || library.length ? "" : "disabled"}>RANDOM ${isChristmas ? "CARD" : "PICTURE"}</button>
+        <button type="button" id="previous-picture" ${!isChristmas && pictureIndex <= 0 ? "disabled" : ""}>PREVIOUS</button>
+        <button type="button" id="next-picture" ${isChristmas || library.length ? "" : "disabled"}>NEXT</button>
+        <button type="button" id="back-picture">BACK</button>
+      </div>
+      ${isChristmas ? "" : `<div class="management-controls"><button type="button" id="add-picture">ADD PICTURE</button><button type="button" id="delete-picture" ${picture?.custom ? "" : "disabled"}>REMOVE PICTURE</button></div>`}
+    </div>`;
   const promptImage = document.querySelector("#prompt-image");
   const showUnavailablePicture = () => {
     const stage = promptImage?.parentElement;
@@ -723,12 +751,31 @@ function renderPicturePrompt() {
     if (promptImage.naturalWidth) promptImage.classList.add("loaded");
     else showUnavailablePicture();
   }
-  document.querySelector("#random-picture").addEventListener("click", randomPicture);
-  document.querySelector("#previous-picture").addEventListener("click", () => { pictureIndex -= 1; renderPicturePrompt(); });
-  document.querySelector("#next-picture").addEventListener("click", nextPicture);
+  const collectionSelect = document.querySelector("#picture-collection");
+  collectionSelect.addEventListener("change", () => {
+    pictureCollection = collectionSelect.value;
+    renderPicturePrompt();
+    document.querySelector("#picture-collection").focus();
+  });
+
+  const bindNavigation = (id, browsePictures, cardOffset) => {
+    document.getElementById(id).addEventListener("click", () => {
+      if (isChristmas) {
+        const count = christmasCards.length;
+        christmasCardIndex = (christmasCardIndex + cardOffset(count) + count) % count;
+        renderPicturePrompt();
+      } else {
+        browsePictures();
+      }
+      document.getElementById(id).focus();
+    });
+  };
+  bindNavigation("random-picture", randomPicture, (count) => 1 + Math.floor(Math.random() * (count - 1)));
+  bindNavigation("previous-picture", () => { pictureIndex -= 1; renderPicturePrompt(); }, () => -1);
+  bindNavigation("next-picture", nextPicture, () => 1);
   document.querySelector("#back-picture").addEventListener("click", closeTool);
-  document.querySelector("#add-picture").addEventListener("click", () => renderPictureEditor());
-  document.querySelector("#delete-picture").addEventListener("click", deletePicture);
+  document.querySelector("#add-picture")?.addEventListener("click", renderPictureEditor);
+  document.querySelector("#delete-picture")?.addEventListener("click", deletePicture);
 }
 
 function randomPicture() {
