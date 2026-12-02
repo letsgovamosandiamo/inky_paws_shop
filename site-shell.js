@@ -2,7 +2,7 @@ const base = document.body.dataset.section ? "../" : "./";
 document.getElementById("siteHeader").innerHTML = `<header class="topbar">
     <div class="container topbar__inner">
       <div class="brand">
-        <span class="brand-badge">🛍️</span>
+        <img class="brand-badge" src="${base}teacher-tools/assets/images/inky-paws-logo.png" width="48" height="48" alt="Inky Paws">
         <!-- CHANGE SHOP NAME HERE -->
         <span>My Resource Shop</span>
       </div>

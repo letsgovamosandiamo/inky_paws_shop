@@ -5,7 +5,7 @@
 }
 body { background: var(--paper); }
 .topbar { background: rgba(248,250,255,.96); border-color: var(--border); }
-.brand-badge, .btn-primary, .assistant-launcher, .assistant-header { background: var(--midnight); color: var(--surface); box-shadow: var(--shadow); }
+.btn-primary, .assistant-launcher, .assistant-header { background: var(--midnight); color: var(--surface); box-shadow: var(--shadow); }
 .icon-pill, .section-shell, .promo-card, .catalog-section-card, .search-wrap input { background: var(--surface); border-color: var(--border); box-shadow: var(--shadow); }
 .icon-pill:hover, .btn-secondary:hover { background: var(--surface-soft); }
 .btn-secondary { background: var(--surface); border:1px solid var(--accent); color:var(--midnight); }
