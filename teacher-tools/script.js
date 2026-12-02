@@ -521,9 +521,14 @@ function getWheelEntries() {
 
 function renderWheel() {
   const entries = getWheelEntries();
-  const colors = ["#e5ad3d", "#66875b", "#d97757", "#6d9a88", "#f1cf70", "#8b78a1", "#9dbb78", "#4f7d62", "#dda761", "#7197a0", "#b6ca94", "#cc805f"];
+  const colors = [
+    "var(--ice-blue)", "var(--winter-lavender)", "var(--frosted-pink)",
+    "var(--aurora-mint)", "var(--pale-ice)", "var(--pale-lavender)",
+    "var(--pale-pink)", "var(--pale-mint)", "var(--winter-lavender)",
+    "var(--pale-mint)", "var(--frosted-pink)", "var(--aurora-mint)"
+  ];
   const segmentColors = (entries || []).map((entry, index) => wheelMode === "COLORS" ? wheelColorValues[entry] : colors[index % colors.length]);
-  const gradient = entries?.length ? `conic-gradient(from 0deg, ${segmentColors.map((color, index) => `${color} ${(index / entries.length) * 100}% ${((index + 1) / entries.length) * 100}%`).join(",")})` : "var(--pale-sage)";
+  const gradient = entries?.length ? `conic-gradient(from 0deg, ${segmentColors.map((color, index) => `${color} ${(index / entries.length) * 100}% ${((index + 1) / entries.length) * 100}%`).join(",")})` : "var(--pale-mint)";
   const wheelType = wheelMode === "NUMBERS 1–6" ? "wheel-numbers-6" : wheelMode === "NUMBERS 1–10" ? "wheel-numbers-10" : wheelMode === "COLORS" ? "wheel-colors" : "wheel-words";
   const wheelLabels = wheelMode === "COLORS" ? "" : (entries || []).map((entry, index) => {
     const lengthClass = entry.length > 12 ? "wheel-label-extra-long" : entry.length > 8 ? "wheel-label-long" : "";
