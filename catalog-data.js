@@ -8,8 +8,8 @@ window.CATALOG = {
       "type": "stable",
       "visible": true,
       "order": 1,
-      "image": "assets/all-year-lessons.png",
-      "imageAlt": "Paper collage of an open notebook, pencil, paw print and autumn leaves around a midnight-blue circle.",
+      "image": "assets/winter/all-year-lessons.png",
+      "imageAlt": "Winter paper collage of a lined notebook, pencil, frosted sprigs and a paw print.",
       "pageIntro": "Explore complete lesson-by-lesson planning and presentation packages created to support established English-language courses. Choose an age group and open a product card to learn more about the available teaching materials.",
       "resourceNote": "All products in this section are independent, teacher-created planning resources designed for use alongside the named published courses. Original coursebooks, workbooks and publisher digital materials are not included."
     },
@@ -19,11 +19,32 @@ window.CATALOG = {
       "title": "Seasonal Lessons and Workshops",
       "intro": "Discover limited seasonal collections designed to bring timely themes, memorable stories and purposeful language practice into the classroom. Each collection transforms familiar autumn and Halloween worlds into structured, ready-to-use learning experiences.",
       "type": "seasonal",
-      "visible": true,
+      "visible": false,
       "order": 2,
       "image": "assets/seasonal-lessons.png",
       "imageAlt": "Paper collage of an open book, pumpkin, autumn leaves and a paw print in copper, burgundy and midnight blue.",
-      "theme": "seasonal"
+      "seasonKey": "autumn",
+      "displayTitle": "Autumn Lessons and Workshops",
+      "borderAccent": "#A4512D",
+      "activeProductIds": [
+        "golden-autumn-grammar",
+        "pumpkin-tales-quest",
+        "peppa-pig-autumn-club",
+        "pumpkin-spice"
+      ]
+    },
+    {
+      "id": "winter-lessons",
+      "slug": "winter-lessons",
+      "title": "Winter Lessons and Workshops",
+      "intro": "Explore winter-themed courses, ready-to-use lessons and classroom activities.",
+      "type": "seasonal",
+      "visible": true,
+      "order": 2,
+      "image": "assets/winter/winter-lessons.png",
+      "imageAlt": "Winter paper collage of an open book, snowflakes, frosted sprigs and a paw print.",
+      "seasonKey": "WINTER",
+      "emptyText": "Winter resources coming soon"
     },
     {
       "id": "special-events",
@@ -33,8 +54,8 @@ window.CATALOG = {
       "type": "stable",
       "visible": true,
       "order": 3,
-      "image": "assets/special-events.png",
-      "imageAlt": "Paper collage of an open book with an origami star, paintbrush, video symbol and paw print."
+      "image": "assets/winter/special-events.png",
+      "imageAlt": "Winter paper collage of an origami star, paintbrush, film icon and a paw print."
     },
     {
       "id": "teacher-workshops",
@@ -44,8 +65,8 @@ window.CATALOG = {
       "type": "stable",
       "visible": true,
       "order": 4,
-      "image": "assets/teacher-workshops.png",
-      "imageAlt": "Paper collage of an open book, pencil and presentation board with coloured speech bubbles and a paw print."
+      "image": "assets/winter/teacher-workshops.png",
+      "imageAlt": "Winter paper collage of a presentation board with speech bubbles, an open book and a pencil."
     }
   ],
   "subcategories": [
@@ -520,20 +541,5 @@ window.CATALOG = {
       "tags": [],
       "level": null
     }
-  ],
-  "seasonal": {
-    "seasonKey": "autumn",
-    "displayTitle": "Autumn Lessons and Workshops",
-    "intro": "Discover limited seasonal collections designed to bring timely themes, memorable stories and purposeful language practice into the classroom. Each collection transforms familiar autumn and Halloween worlds into structured, ready-to-use learning experiences.",
-    "image": "assets/seasonal-lessons.png",
-    "imageAlt": "Paper collage of an open book, pumpkin, autumn leaves and a paw print in copper, burgundy and midnight blue.",
-    "primaryAccent": "#A4512D",
-    "secondaryAccent": "#30475E",
-    "activeProductIds": [
-      "golden-autumn-grammar",
-      "pumpkin-tales-quest",
-      "peppa-pig-autumn-club",
-      "pumpkin-spice"
-    ]
-  }
+  ]
 };

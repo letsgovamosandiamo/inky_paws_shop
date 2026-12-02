@@ -7,7 +7,8 @@
   const dialog = document.getElementById('productDetail');
   const ordered = list => [...list].sort((a, b) => a.order - b.order);
   const sections = ordered(data.sections.filter(s => s.visible));
-  const current = sections.find(s => s.id === sectionId);
+  const sectionsById = new Map(data.sections.map(section => [section.id, section]));
+  const current = sectionsById.get(sectionId);
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -22,31 +23,35 @@
     img.addEventListener('error', () => { img.src = root + 'assets/catalog-placeholder.svg'; }, { once: true });
     return img;
   };
-  function seasonal(node) {
+  function seasonal(node, section) {
     node.classList.add('seasonal-scope');
-    node.style.setProperty('--season-primary', data.seasonal.primaryAccent);
-    node.style.setProperty('--season-secondary', data.seasonal.secondaryAccent);
+    if (section.borderAccent) node.style.setProperty('--season-border', section.borderAccent);
   }
   function activeProducts() {
-    return ordered(data.products.filter(p => p.status === 'active' && sections.some(s => s.id === p.sectionId) &&
-      (!p.subcategoryId || data.subcategories.some(g => g.id === p.subcategoryId && g.visible)) &&
-      (data.sections.find(s => s.id === p.sectionId)?.type !== 'seasonal' || data.seasonal.activeProductIds.includes(p.id))));
+    return ordered(data.products.filter(product => {
+      const section = sectionsById.get(product.sectionId);
+      return product.status === 'active' && section &&
+        (sectionId ? section === current : section.visible) &&
+        (!product.subcategoryId || data.subcategories.some(group =>
+          group.id === product.subcategoryId && group.sectionId === section.id && group.visible)) &&
+        (!section.activeProductIds || section.activeProductIds.includes(product.id));
+    }));
   }
   function sectionCard(section) {
     const card = el('a', 'catalog-section-card');
     card.href = root + section.slug + '/';
     const isSeason = section.type === 'seasonal';
-    if (isSeason) seasonal(card);
-    card.append(image(isSeason ? data.seasonal.image : section.image, isSeason ? data.seasonal.imageAlt : section.imageAlt));
+    if (isSeason) seasonal(card, section);
+    card.append(image(section.image, section.imageAlt));
     const body = el('div', 'section-card-content');
-    body.append(el('span', 'catalog-eyebrow', isSeason ? data.seasonal.seasonKey : 'Explore the collection'), el('h3', '', section.title), el('p', '', section.intro), el('span', 'section-link', 'Explore section →'));
+    body.append(el('span', 'catalog-eyebrow', section.seasonKey || 'Explore the collection'), el('h3', '', section.title), el('p', '', section.intro), el('span', 'section-link', 'Explore section →'));
     card.append(body); return card;
   }
   function productCard(product) {
     const card = el('button', 'catalog-product');
     card.type = 'button'; card.dataset.productId = product.id;
     const companion = product.sectionId === 'all-year-lessons';
-    const isSeasonal = product.sectionId === 'seasonal-lessons';
+    const isSeasonal = sectionsById.get(product.sectionId)?.type === 'seasonal';
     if (isSeasonal) card.classList.add('seasonal-product');
     if (companion) card.classList.add('course-companion');
     card.setAttribute('aria-label', 'View details: ' + product.title);
@@ -110,13 +115,17 @@
   function render() {
     content.replaceChildren();
     const query = search.value.trim().toLowerCase();
-    const products = activeProducts().filter(p => (!sectionId || p.sectionId === sectionId) && [p.title, p.publisher, p.audience, p.shortDescription, p.fullDescription, ...(p.tags || [])].join(' ').toLowerCase().includes(query));
+    const products = activeProducts().filter(p => [p.title, p.publisher, p.audience, p.shortDescription, p.fullDescription, ...(p.tags || [])].join(' ').toLowerCase().includes(query));
     document.getElementById('searchStatus').textContent = query ? `${products.length} matching resource${products.length === 1 ? '' : 's'}.` : '';
     if (!sectionId && !query) {
       const grid = el('div', 'catalog-section-grid'); sections.forEach(s => grid.append(sectionCard(s))); content.append(grid); return;
     }
     if (sectionId && !current) { content.append(el('p', 'catalog-empty', 'This section is not available.')); return; }
     if (query) { content.append(group('Search results', '', products, 'No resources found. Try another search.')); return; }
+    if (!products.length && current.emptyText) {
+      content.append(el('p', 'catalog-empty', current.emptyText));
+      return;
+    }
     ordered(data.subcategories.filter(g => g.sectionId === sectionId && g.visible)).forEach(g => {
       const list = products.filter(p => sectionId === 'teacher-workshops' ? p.subcategoryId === g.id && !p.level : p.subcategoryId === g.id);
       content.append(group(g.title, g.intro, list, sectionId === 'special-events' ? 'New individual lessons and workshops will be added here.' : undefined));
@@ -138,17 +147,21 @@
       document.getElementById('browseTitle').textContent = 'Explore resources';
       document.getElementById('browseHint').textContent = 'Select a card to view its details.';
       if (current.type === 'seasonal') {
-        seasonal(document.querySelector('.section-shell'));
+        seasonal(document.querySelector('.section-shell'), current);
         const banner = el('div', 'season-banner');
-        banner.append(image(data.seasonal.image, data.seasonal.imageAlt), el('div', '', ''));
-        banner.lastChild.append(el('h2', '', data.seasonal.displayTitle), el('p', '', data.seasonal.intro)); intro.append(banner);
+        banner.append(image(current.image, current.imageAlt), el('div', '', ''));
+        banner.lastChild.append(el('h2', '', current.displayTitle || current.title), el('p', '', current.intro)); intro.append(banner);
       }
     }
   } else {
-    const promo = document.getElementById('seasonalPromo'); seasonal(promo);
-    promo.append(el('span', 'catalog-eyebrow', data.seasonal.seasonKey), el('h2', '', data.seasonal.displayTitle), el('p', '', data.seasonal.intro), image(data.seasonal.image, data.seasonal.imageAlt));
-    const s = sections.find(s => s.type === 'seasonal');
-    if (s) { const link = el('a', 'section-link', 'Explore seasonal lessons →'); link.href = s.slug + '/'; promo.append(link); }
+    const promo = document.getElementById('seasonalPromo');
+    const section = sections.find(section => section.type === 'seasonal');
+    if (section) {
+      seasonal(promo, section);
+      const link = el('a', 'section-link', 'Explore seasonal lessons →');
+      link.href = root + section.slug + '/';
+      promo.append(el('span', 'catalog-eyebrow', section.seasonKey), el('h2', '', section.displayTitle || section.title), el('p', '', section.intro), image(section.image, section.imageAlt), link);
+    } else promo.hidden = true;
   }
   document.getElementById('detailClose').addEventListener('click', () => dialog.close());
   document.addEventListener('keydown', event => {
